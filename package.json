@@ -1,0 +1,12 @@
+{
+  "name": "gay-xanh-bookstore",
+  "version": "1.0.0",
+  "description": "Mô-đun thương mại điện tử đặt sách giữ chỗ - Hiệu sách Gáy Xanh",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": ["bookstore", "e-commerce", "reservation"],
+  "license": "MIT"
+}
