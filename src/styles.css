@@ -1093,3 +1093,446 @@ footer {
   padding: 24px;
   text-align: center;
 }
+
+/* =========================================================
+   UI Polish & Micro-interactions (HTML/CSS only - safe for Git)
+   ========================================================= */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Chuyển đổi Dark/Light mode mượt mà */
+body,
+header,
+.modal,
+aside,
+.filter-bar,
+.promo div,
+.news,
+.bk,
+.stat-card,
+.admin-panel {
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease;
+}
+
+/* Nút đổi Sáng/Tối xoay nhẹ khi hover */
+#theme-btn {
+  border-radius: 999px;
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .25s ease, background-color .2s ease;
+}
+#theme-btn:hover {
+  background: var(--line);
+  transform: rotate(20deg) scale(1.1);
+}
+#theme-btn:active {
+  transform: scale(0.92);
+}
+
+/* Header & thanh danh mục có gạch chân trượt */
+header {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .04);
+}
+.logo {
+  transition: transform .2s ease, opacity .2s ease;
+}
+.logo:hover {
+  transform: translateY(-1px);
+  opacity: .88;
+}
+.nav2 a {
+  position: relative;
+  transition: color .2s ease;
+}
+.nav2 a::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 4px;
+  height: 2px;
+  background: var(--g);
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform .22s ease;
+}
+.nav2 a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Banner & hiệu ứng nổi cho bộ 3 bìa sách */
+.banner {
+  position: relative;
+  background: linear-gradient(135deg, var(--g) 0%, var(--g2) 100%);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .14);
+}
+.trio .cover {
+  transition: transform .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s ease;
+  box-shadow: inset 8px 0 0 rgba(0, 0, 0, .24), 3px 0 0 rgba(255, 255, 255, .35), 0 10px 22px rgba(0, 0, 0, .26);
+}
+.trio .cover:nth-child(2) {
+  animation: floatBook 4.2s ease-in-out infinite;
+}
+@keyframes floatBook {
+  0%, 100% { transform: scale(1.1) translateY(0); }
+  50% { transform: scale(1.1) translateY(-6px); }
+}
+.banner:hover .trio .cover:nth-child(1) {
+  transform: rotate(-10deg) translate(-6px, 6px);
+}
+.banner:hover .trio .cover:nth-child(2) {
+  animation-play-state: paused;
+  transform: scale(1.14) translateY(-8px);
+}
+.banner:hover .trio .cover:nth-child(3) {
+  transform: rotate(10deg) translate(6px, 6px);
+}
+
+/* Thẻ danh mục & thẻ sách sống động */
+.cats a {
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease;
+}
+.cats a:hover {
+  transform: translateY(-3px);
+  border-color: var(--g);
+  color: var(--g);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .08);
+}
+
+/* Thẻ sách dạng card gọn gàng + xuất hiện mượt từng cuốn */
+.book {
+  background: var(--surf);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px;
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+  animation: bookReveal .36s cubic-bezier(.22, 1, .36, 1) both;
+}
+.book:nth-child(2n) { animation-delay: .04s; }
+.book:nth-child(3n) { animation-delay: .08s; }
+.book:nth-child(4n) { animation-delay: .12s; }
+@keyframes bookReveal {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.book:hover {
+  transform: translateY(-4px);
+  border-color: var(--g);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, .09);
+}
+.book .btn {
+  margin-top: auto;
+}
+.book-title-link {
+  transition: color .2s ease;
+}
+.book:hover .book-title-link {
+  color: var(--g);
+}
+
+/* Bìa sách 3D có gáy + mép trang giấy + vệt sáng + nhãn Xem chi tiết */
+.cwrap {
+  perspective: 900px;
+}
+.cover[data-detail] {
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  box-shadow:
+    inset 9px 0 0 rgba(0, 0, 0, .24),
+    inset 11px 0 0 rgba(255, 255, 255, .14),
+    3px 0 0 #eceee9,
+    4px 0 0 rgba(0, 0, 0, .14),
+    0 8px 16px rgba(0, 0, 0, .18);
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1), box-shadow .32s ease;
+}
+.cover[data-detail]::before {
+  content: "Xem chi tiết →";
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(15, 24, 21, .78);
+  color: #fff;
+  font: 700 11px "Bricolage Grotesque", sans-serif;
+  letter-spacing: .01em;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity .22s ease, transform .22s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+.cover[data-detail]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .24) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform .55s ease;
+  pointer-events: none;
+}
+.book:hover .cover[data-detail] {
+  transform: rotateY(-7deg) translateY(-5px) scale(1.015);
+  box-shadow:
+    inset 9px 0 0 rgba(0, 0, 0, .28),
+    inset 11px 0 0 rgba(255, 255, 255, .18),
+    5px 2px 0 #eceee9,
+    7px 3px 0 rgba(0, 0, 0, .16),
+    10px 16px 26px rgba(0, 0, 0, .24);
+}
+.book:hover .cover[data-detail]::before {
+  opacity: 1;
+  transform: translateY(0);
+}
+.book:hover .cover[data-detail]::after {
+  transform: translateX(120%);
+}
+
+/* Nút yêu thích & huy hiệu giảm giá */
+.heart {
+  transition: transform .2s ease, background-color .2s ease, color .2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .15);
+}
+.heart:hover {
+  transform: scale(1.16);
+}
+.heart[aria-pressed=true] {
+  animation: heartPop .32s ease;
+}
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+
+.badge {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .16);
+  transition: transform .2s ease;
+}
+.book:hover .badge {
+  transform: scale(1.08) rotate(-3deg);
+}
+
+/* Phản hồi bấm nút mượt mà */
+.btn,
+.cartbtn,
+.chip,
+.tab {
+  transition: transform .16s ease, background-color .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.btn:hover:not(:disabled),
+.cartbtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, .14);
+}
+.btn:active:not(:disabled),
+.cartbtn:active,
+.chip:active,
+.tab:active {
+  transform: scale(0.97);
+}
+.chip:hover:not([aria-pressed=true]),
+.tab:hover:not([aria-current=true]) {
+  border-color: var(--g);
+  color: var(--g);
+}
+
+/* Modal chi tiết sách & Footer mở mượt + nền mờ kính */
+.modal-scrim {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.modal-scrim.on .modal {
+  animation: modalIn .24s cubic-bezier(.22, 1, .36, 1);
+}
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Khối ưu đãi & Footer tương tác nhẹ */
+.promo div {
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+.promo div:hover {
+  transform: translateY(-3px);
+  border-color: var(--g);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .06);
+}
+.fgrid a {
+  padding: 2px 0;
+  transition: color .2s ease, transform .2s ease;
+}
+.fgrid a:hover {
+  color: var(--g);
+  transform: translateX(4px);
+}
+
+/* Nút quay lại đầu trang (HTML/CSS thuần) */
+.back-top {
+  position: fixed;
+  right: 20px;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surf);
+  color: var(--g);
+  border: 1.5px solid var(--line);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font: 800 18px "Bricolage Grotesque", sans-serif;
+  z-index: 15;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.back-top:hover {
+  background: var(--g);
+  color: var(--on-g);
+  border-color: var(--g);
+  transform: translateY(-3px);
+}
+
+/* Hiệu ứng ánh sáng lướt trên thanh khuyến mãi đầu trang */
+.top {
+  position: relative;
+  overflow: hidden;
+}
+.top::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, .18) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: topShimmer 6s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes topShimmer {
+  0%, 70% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Hiệu ứng nổi & ánh sáng cho nút Giỏ sách và nút bấm chính */
+.cartbtn {
+  position: relative;
+  overflow: hidden;
+  animation: cartPulse 3.2s ease-in-out infinite;
+}
+@keyframes cartPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227, 167, 47, .42); }
+  50% { box-shadow: 0 0 0 7px rgba(227, 167, 47, 0); }
+}
+.btn:not(.alt):not(.danger) {
+  position: relative;
+  overflow: hidden;
+}
+.btn:not(.alt):not(.danger)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .24) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform .48s ease;
+  pointer-events: none;
+}
+.btn:not(.alt):not(.danger):hover:not(:disabled)::after {
+  transform: translateX(120%);
+}
+
+/* Giỏ giữ sách trượt mượt + nền mờ kính */
+.scrim {
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+aside {
+  transition: transform .34s cubic-bezier(.22, 1, .36, 1), background-color .25s ease, color .25s ease;
+  box-shadow: -12px 0 36px rgba(0, 0, 0, .2);
+}
+
+/* Ô nhập liệu phát sáng mềm khi focus */
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--g);
+  box-shadow: 0 0 0 3px rgba(45, 106, 88, .18);
+  outline: none;
+}
+.srch input:focus {
+  box-shadow: inset 0 0 0 1px var(--g);
+}
+
+/* Sao đánh giá sáng nhẹ + link Xem tất cả trượt mũi tên */
+.book:hover .stars {
+  text-shadow: 0 0 10px rgba(227, 167, 47, .45);
+}
+.sh a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  transition: color .2s ease, transform .2s ease;
+}
+.sh a::after {
+  content: "→";
+  display: inline-block;
+  transition: transform .2s ease;
+}
+.sh a:hover::after {
+  transform: translateX(4px);
+}
+
+/* Thẻ đơn hàng, thẻ thống kê Admin, mã QR & Toast mượt hơn */
+.bk,
+.stat-card {
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease, background-color .25s ease;
+}
+.bk:hover,
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--g);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .07);
+}
+.qr-svg {
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+.qr-svg:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .14);
+}
+.toast {
+  transition: opacity .25s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .24);
+}
+
+/* Tắt hiệu ứng khi người dùng bật chế độ giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
